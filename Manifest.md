@@ -1,7 +1,7 @@
 **Manifests** are HTML files, they are responsible for telling the Gateway about the multiaddresses of the Listener in order for them to establish a connection with the Manifest's owner (an Origin). Here is the template that Manifest's follow:
 
 ```
-<meta http-equiv="refresh" content="0; url=https://gateway.tld/ipns/Key">
+<meta http-equiv="refresh" content="0; url=https://official-gateway.tld/ipns/Key">
 
 <title>Redirecting...</title>
 
