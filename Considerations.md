@@ -1,1 +1,1 @@
-Considerations
+IPNS-Link has made many decisions over why we do things in certain ways, this page hopefully explains most of the considerations we have taken.
