@@ -1,6 +1,6 @@
 **Manifests** are HTML files, they are responsible for telling the Gateway about the multiaddresses of the Listener in order for them to establish a connection with the Manifest's owner (an Origin). Here is the template that Manifest's follow:
 
-### Template
+## Template
 ```
 <meta http-equiv="refresh" content="0; url=https://official-gateway.tld/ipns/Key">
 
@@ -24,7 +24,7 @@ Within the `<!--IPNS-Link--` section is some ciphertext and a list of domains. T
 
 Above the `<!--IPNS-Link--` section, the Manifest includes redirects to trusted Gateways. Accessing the Manifest through a standard IPFS gateway will cause a redirect to an IPNS-Link Gateway who can handle the proxying, they are excluded from the Manifest in the case where a Private Gateway is used.
 
-### Manifest JSON Config
+## Manifest JSON Config
 The JSON contains config options which the Gateways will use for that specific Origin, here are all the available config options:
 
 ```
