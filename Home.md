@@ -1,1 +1,1 @@
-Welcome to the specs wiki!
+Welcome, this Wiki explains everything
