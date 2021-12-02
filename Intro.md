@@ -5,7 +5,7 @@ Welcome, this Wiki covers the full functionality of both Exposers and Gateways, 
 This section defines every node and individual involved in the IPNS-Link network.
 
 #### Origin
-An **Origin** refers to a HTTP server that is being exposed by IPNS-Link, each Origin is given it's own Libp2p-keypair of which the hash of the public key is the IPNS address pointing to that Origin's **Manifest**, the IPNS address pointing to the Manifest will be referred to as the **IPNS-Key** and similar names.
+An **Origin** refers to a HTTP server that is being exposed by IPNS-Link, each Origin is given it's own Libp2p-keypair of which the hash of the public key is the IPNS address pointing to that Origin's [**Manifest**](https://github.com/ipns-link/specs/wiki/Manifest), the IPNS address pointing to the Manifest will be referred to as the **IPNS-Key** and similar names.
 
 #### Listener
 The **Listener** is an IPFS node which listens in for incoming p2p-streams and forwards them to the relevant Origin, the Listener doesn't participate in the DHT and thus can only be connected to directly by it's multiaddresses, the Listener is always active, but, the lack of DHT means it incurs no background bandwidth usage.
