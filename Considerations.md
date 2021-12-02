@@ -1,4 +1,4 @@
-The IPNS-Link team has made many decisions on how and why we do certain things, this page hopefully explains most of the considerations we have taken.
+The IPNS-Link team has made many decisions on how and why we do certain things in certain ways, this page hopefully explains most of the considerations we have taken.
 
 ### Why do Gateways initiate the connection with the Exposers?
 Having Gateways be the initiators helps with malicious nodes, you can have malicious Gateways or malicious Exposers which spam the connected peers, however, malicious Gateways are much easier to deal with in IPNS-Link's case.
