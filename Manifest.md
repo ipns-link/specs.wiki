@@ -15,7 +15,7 @@ https://trusted-gateway2.tld
 --IPNS-Link-->
 ```
 
-Within the `<!--IPNS-Link--` section, you will find some ciphertext and a list of domains. The ciphertext is a GPG encrypted, JSON encoded string containing the multiaddresses of the Listener, the `on_fail` string, and any other information which is only to be read by a set of trusted gateways as defined by the list below it. This ciphertext can be encrypted for three purposes:
+Within the `<!--IPNS-Link--` section is some ciphertext and a list of domains. The ciphertext is a GPG encrypted, JSON encoded string containing the multiaddresses of the Listener, the `on_fail` string, and any other information which is only to be read by those able to decrypt the ciphertext. This ciphertext is encrypted for three purposes:
 
 1. Trusting all Gateways. This encrypts the ciphertext with GPG using the password `ipns-link`, this password is public knowledge and so any Gateway can decrypt the ciphertext.
 2. Trusting only trusted Gateways. This encrypts the ciphertext with GPG using the public keys of the Gateways, only the trusted Gateways possess the private keys for these public keys, therefore, only the trusted Gateways can decrypt the ciphertext.
