@@ -11,10 +11,10 @@ An **Origin** refers to a HTTP server that is being exposed by IPNS-Link, each O
 The **Listener** is an IPFS node which listens in for incoming p2p-streams and forwards them to the relevant Origin, the Listener doesn't participate in the DHT and thus can only be connected to directly by it's multiaddresses, the Listener is always active, but, the lack of DHT means it incurs no background bandwidth usage.
 
 #### Publisher
-An IPFS node whose sole job is to periodically publish a Manifest for each Origin, containing the multiaddresses of the Listener and metadata about the Origin. The Manifest is published using IPNS pubsub under the IPNS-key of the corresponding Origin. Note : The same IPFS node may perform as both Listener and Publisher. However, separating the nodes helps reduce bandwidth consumption.
+The **Publisher** is an IPFS node which periodically publishes Manifests for all Origins, the Publisher does participate in the DHT, but, it only does so while publishing and sleeps after the task is done, publishing is done over IPNS-PubSub and publishes each Manifest under it's Origin's IPNS-Key.
 
 #### Gateway (Proxy)
-An IPFS-aware http-proxy that, when given an IPNS-Key, connects the web-site visitors / end-users to the corresponding Origin via the Listener, after processing the Manifest published under that key. Note : This is distinct from an IPFS-gateway, which can only serve static content from IPFS. The proxy Gateway can either be hosted locally by the end-user or publicly by a third-party.
+The **Gateway** is a HTTP proxy which can search for Origins by their IPNS-Key, the Gateway will resolve the IPNS-Key to find the Manifest and establish a connection with the relevant Listener node, it will then proxy this connection on behalf of the Listener to give the user of the Gateway access to the Origin. Gateways can be publicly, locally, or privately hosted depending on use-case. The Gateway also redirects any IPFS relative URLs given by the Origin to IPFS gateways.
 
 #### Browser
-Any user-agent, such as the browser, cURL, HTTPie, Postman etc. that can make http(s) requests to a Gateway on behalf of the end-user.
+The **Browser** refers to the user's browser, cURL, HTTPie, or any other software which forms the HTTP(S) connection with the Gateway.
