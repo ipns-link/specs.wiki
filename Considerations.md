@@ -7,4 +7,4 @@ Exposers can mitigate against attacks by encrypting the Listener's multiaddresse
 
 ### Why IPFS instead of just Libp2p?
 
-IPNS-Link relies heavily on many IPFS-specific features such as **Content Identifiers** (CIDs), IPFS and IPNS act as the foundation on which Manifest publication is done as well as the means of offloading static content away from the Origin, implementing these features ourselves would be a duplication of effort as IPFS already provides both.
+IPNS-Link relies heavily on many features that IPFS offers. For instance, IPNS provides proof of ownership as only the person with the Origin's keypair can publish the Manifest under the same IPNS address, IPFS provides offloading of static content away from the Origin thus reducing bandwidth usage, etc.
