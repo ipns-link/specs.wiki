@@ -47,3 +47,14 @@ The JSON contains config options which the Gateways will use for that specific O
   }
 }
 ```
+*Values that must be non-null have been assigned imaginary values for illustration.*
+
+`cache` - The Gateway serves GET requests for all paths prefixed with <cache.path> from the immutable (static) directory at /ipfs/<cache.CID>. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading from the Origin.
+
+`on_fail` - On failure to connect with the Listener, the Gateway is to 307 redirect the browser to <on_fail>. The redirect destination might be a URL, an IPFS path /ipfs/* or an IPNS-key /ipns/*. If null or empty, the Gateway shall instead issue a 504 error code.
+
+`stream` - The Gateway serves GET requests for all paths prefixed with <stream.path> from the mutable (dynamic) directory at /ipns/<stream.keyID>. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading Origin.
+
+`host` - The Gateway will use <host> in the Host header while connecting to the Origin.
+
+`multiaddress` - Contains the multiaddresses of the Listener.
