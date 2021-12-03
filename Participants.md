@@ -1,5 +1,3 @@
-## Participants
-
 This section defines every node and individual involved in the IPNS-Link network.
 
 ### Origin
