@@ -2,20 +2,20 @@ The IPNS-Link team has made many decisions on how and why we do certain things i
 
 ## Considerations
 
-### Why do Gateways initiate the connection with the Exposers?
+### Why are Gateways the connection initiators?
 
 There are two reasons:
 
 1. Exposers can encrypt the ciphertext so only trusted gateways can know about the Listener, meanwhile, public Gateways have a domain and would need a traditional anti-spam system to mitigate attacks.
 2. If Exposers initiated the connection then only the Gateways they've contacted could access them, other Gateways wouldn't know how to contact the Listener without initiating the connection.
 
-### Why IPFS instead of just Libp2p?
+### Why IPFS instead of Libp2p?
 
 IPNS-Link relies heavily on many features that IPFS offers. For instance, IPNS provides proof of ownership as only the person with the Origin's keypair can publish the Manifest under the same IPNS address, IPFS provides offloading of static content away from the Origin thus reducing bandwidth usage, etc.
 
 ## Issues
 
-### Preventing Gateways from snooping on connections between Origins and Browsers
+### How do we prevent Gateway snooping?
 
 Currently, Gateways can easily read what's being sent between the Origin and Browser as both the libp2p and HTTPS connections terminate at the Gateway, however, it doesn't have to be this way: https://github.com/ipns-link/specs/discussions/3
 
