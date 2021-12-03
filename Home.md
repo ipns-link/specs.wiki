@@ -2,4 +2,4 @@ Welcome, this Wiki covers the full functionality of both Exposers and Gateways, 
 
 - [Participants](https://github.com/ipns-link/specs/wiki/Participants)
 - [Manifest](https://github.com/ipns-link/specs/wiki/Manifest)
-- [Considerations & Issues](https://github.com/ipns-link/specs/wiki/Considerations & Issues)
+- [Considerations & Issues](https://github.com/ipns-link/specs/wiki/Considerations-&-Issues)
