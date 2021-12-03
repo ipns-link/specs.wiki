@@ -22,3 +22,7 @@ Currently, Gateways can easily read what's being sent between the Origin and Bro
 Greenhouse (https://greenhouse.server.garden/) uses TLS passthrough to let TLS connections terminate at the Origin instead of the Gateway, TLS connections between the Browser and Origin can only be decrypted be either participant since they are the only ones who know the TLS keys, this would prevent the Gateway from snooping on connections.
 
 However, doing this prevents the Gateway from being able to see IPFS relative URLs coming from the Origin to resolve them. To get around this, the Origin can specify that parts of the website are fetched from `IPNS-Key.tls.gateway.tld` instead of `IPNS-Key.ipns.gateway.tld`, this means IPFS relative URLs can be resolved in `.ipns` while login forms can be passed through `.tls` without risk of snooping.
+
+### How we prevent DNSLinks from non-owners?
+
+Currently, anyone could create a DNSLink from their domain to a random KID on a public Gateway, however, this can cause an excessive number of on-demand TLS certificates to be generated on the Origin's side during an attack. To prevent this, we can introduce a new JSON config for the Manifest stating what domain the DNSLink should have; if someone tries using their domain in the DNSLink then the Gateway would reject the connection, here's the discussion for this solution: https://github.com/ipns-link/specs/discussions/5
