@@ -39,6 +39,7 @@ The JSON contains config options which the Gateways will use for that specific O
     "keyID": null
   },
   "host": "hostname",
+  "e2e-only": bool,
   "multiaddress": {
     "route": [      "/ip4/147.75.195.153/tcp/4001/p2p/QmW9m57aiBDHAkKj9nmFSEn7ZqrcF1fZS4bipsTCHburei/p2p-circuit",      "/ip4/147.75.195.153/udp/4001/quic/p2p/QmW9m57aiBDHAkKj9nmFSEn7ZqrcF1fZS4bipsTCHburei/p2p-circuit",
       "/ip4/13.235.23.238/tcp/4001"
@@ -56,5 +57,7 @@ The JSON contains config options which the Gateways will use for that specific O
 `stream` - The Gateway serves GET requests for all paths prefixed with `<stream.path>` from the mutable (dynamic) directory at `/ipns/<stream.keyID>`. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading Origin.
 
 `host` - The Gateway will use `<host>` as the Host header while connecting to the Origin.
+
+`e2e-only` - When true, the Gateway will always redirect `kid.ipns.gateway.tld` to `kid.e2e.gateway.tld` thus forcing TCP passthrough for that Origin.
 
 `multiaddress` - Contains the multiaddresses of the Listener.
