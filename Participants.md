@@ -9,7 +9,7 @@ The **Listener** is an IPFS node which listens in for incoming p2p-streams and f
 ## Publisher
 The **Publisher** is an IPFS node which periodically publishes Manifests for all Origins, the Publisher does participate in the DHT, but, it only does so while publishing and sleeps after the task is done, Manifests are published inline using IPNS-PubSub under it's Origin's IPNS-Key.
 
-### Exposer
+## Exposer
 The **Exposer** refers to any software which exposes some service (An Origin) using Listeners and Publishers, the tool named `ipns-link` is one such example of an Exposer, an explanation of how IPNS-Link works can be told through just the interactions between the Exposer and the **Gateway**.
 
 ## Gateway (Proxy)
