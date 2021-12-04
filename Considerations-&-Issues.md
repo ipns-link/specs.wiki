@@ -17,9 +17,9 @@ IPNS-Link relies heavily on many features that IPFS offers. For instance, IPNS p
 
 ### How do we prevent Gateway snooping?
 
-Currently, Gateways can easily read what's being sent between the Origin and Browser as both the libp2p and HTTPS connections terminate at the Gateway, however, it doesn't have to be this way: https://github.com/ipns-link/specs/discussions/3
+Currently, Gateways can easily read what's being sent between the Origin and Browser as both the libp2p and HTTPS connections terminate at the Gateway. We originally were going to solve this using TLS Passthrough in order to establish a direct TLS encrypted connection between the Origin and Browser, however, this turns out to not be a trustless solution as malicious Gateways can fake the interaction (See https://github.com/ipns-link/specs/discussions/3)
 
-Greenhouse (https://greenhouse.server.garden/) uses TLS passthrough to let TLS connections terminate at the Origin instead of the Gateway, TLS connections between the Browser and Origin can only be decrypted be either participant since they are the only ones who know the TLS keys, this would prevent the Gateway from snooping on connections.
+For now, we have no solution to prevent Gateway snooping. Instead it is recommended to not use Public Gateways for private information.
 
 However, doing this prevents the Gateway from being able to see IPFS relative URLs coming from the Origin to resolve them. To get around this, the Origin can specify that parts of the website are fetched from `IPNS-Key.tls.gateway.tld` instead of `IPNS-Key.ipns.gateway.tld`, this means IPFS relative URLs can be resolved in `.ipns` while login forms can be passed through `.tls` without risk of snooping.
 
