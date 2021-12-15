@@ -9,7 +9,6 @@ This is an internal go-ipfs or js-ipfs node which is run within every IPNS-Link 
 - Resolving the IPNS-Key of the Manifest.
 - Establishing a connection to Listener nodes and then peering with them.
 - Forwarding the ports given by p2p-proxy over the libp2p connection to the **Webserver**.
-- Caching any `cache` or `stream` that the Listener serves to it.
 
 However, this internal IPFS node is **not** responsible for caching all `/ipfs/*` and `/ipns/*` addresses like a normal IPFS Gateway, the content IPNS-Link Gateways already caches plus the content of the regular IPFS network would dramatically increase the amount of disk space required by Gateway operators otherwise. Instead, the internal IPFS node will offload to Public IPFS Gateways such as https://ipfs.io, https://dweb.link, etc, as governed by the following rules:
 
