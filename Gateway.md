@@ -37,7 +37,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - This address is resolved by a random Public IPFS Gateway.
 - Even if this address is for a valid Manifest, cache, or stream file, they will **always** be redirected to a random Public IPFS Gateway since they don't match their correct formats as defined above.
 
-#### `gateway.tld/*`
+#### `gateway.tld/*` (Except `gateway.tld/{ipfs,ipns}/*`)
 
 - This address is resolved by the Webserver.
 - The Webserver will check in the Fileserver if the requested files or directories are allowed to be exposed. **`/json-cache/*` should never be exposed for anyone to see**.
