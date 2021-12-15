@@ -50,7 +50,7 @@ This is a simple fileserver which stores the following:
 - The public key of the Gateway available at `gateway.tld/publickey`, which is used for trusting Gateways.
 - `kid.json` files stored under `/json-cache/`.
 
-Note that the Fileserver coudl be a part of the Webserver and does not necessarily have to be a separate application.
+Note that the Fileserver could be a part of the Webserver and does not necessarily have to be a separate application.
 
 ### Webserver
 
