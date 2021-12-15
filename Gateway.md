@@ -13,7 +13,7 @@ This is an internal go-ipfs or js-ipfs node which is run within every IPNS-Link 
 However, this internal IPFS node is **not** responsible for caching all `/ipfs/*` and `/ipns/*` addresses like a normal IPFS Gateway, the content IPNS-Link Gateways already caches plus the content of the regular IPFS network would dramatically increase the amount of disk space required by Gateway operators otherwise. Instead, the internal IPFS node will offload to Public IPFS Gateways such as https://ipfs.io, https://dweb.link, etc, as governed by the following rules:
 
 - If an `/ipns/*` address resolves to a file containing the IPNS-Link comment block then that file is a Manifest, Manifest files are cached and served by the internal IPFS node.
-- If an `/ipfs/*` or `/ipns/*` address is given, but, it originates from the Listener node meaning IPFS Gateways can't find them, then the files for those addresses are cached and served by the internal IPFS node.
+- If an `/ipfs/*` or `/ipns/*` address is given, but, it originates from the Listener node meaning IPFS Gateways can't find them, then those files are from `cache` or `stream` and are cached and served by the internal IPFS node.
 - If an `/ipfs/*` or `/ipns/*` address is given, and none of the above is true, then redirect the request to a random Public IPFS Gateway and serve the results those Gateways give.
 
 ### Fileserver
