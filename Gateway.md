@@ -7,7 +7,7 @@
 This is an internal go-ipfs or js-ipfs node which is run within every IPNS-Link Gateway, this node is responsible for the following:
 
 - Resolving the IPNS-Key of the Manifest.
-- Establishing connections to Listener nodes and then peering with them.
+- Establishing a connection to Listener nodes and then peering with them.
 - Forwarding the ports given by p2p-proxy over the libp2p connection to the **Webserver**.
 - Caching any `cache` or `stream` that the Listener serves to it.
 
