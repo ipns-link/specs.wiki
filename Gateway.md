@@ -24,6 +24,6 @@ This is a simple fileserver which stores the Gateway's own internal files (e.g. 
 
 This is a simple webserver which does the following:
 
-- It serves the main website at `gateway.tld` using the files in the **Fileserver**, the Webserver and the Fileserver can be thought of as two parts of the same thing.
+- It serves the main website at `gateway.tld` using the files in the Fileserver, the Webserver and the Fileserver can be thought of as two parts of the same thing.
 - It serves the Origins accessible by the ports exposed by the p2p-proxy connection at `kid.ipns.gateway.tld` or `gateway.tld/ipns/kid` (subdomain always preferred).
 - It serves the results given by Public IPFS Gateways for when a normal `/ipfs/*` or `/ipns/*` address is requested at `cid.{ipfs,ipns}.gateway.tld` or `gateway.tld/{ipfs,ipns}/cid`.
