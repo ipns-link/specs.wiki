@@ -28,9 +28,9 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 #### `kid.ipns.gateway.tld/{cache,stream}_path`
 
 - This address is resolved by the Webserver.
-- The internal IPFS node will cache all files found under `{cache,stream}_path` and make them available under URLs of the form `kid.ipns.gateway.tld/{ipfs,ipns}/cid`.
-- If `kid.ipns.gateway.tld/{ipfs,ipns}/cid` is used, then they are resolved by the internal IPFS node.
-- If `gateway.tld/{ipfs,ipns}/cid` is used, then they are resolved by a random Public IPFS Gateway.
+- The internal IPFS node will cache all files found under `{cache,stream}_path` and make them available under URLs of the form `kid.ipns.gateway.tld/{ipfs,ipns}/*`.
+- If `kid.ipns.gateway.tld/{ipfs,ipns}/*` is used, then they are resolved by the internal IPFS node.
+- If `gateway.tld/{ipfs,ipns}/*` is used, then they are resolved by a random Public IPFS Gateway.
 
 #### `gateway.tld/{cache,stream}_path`
 
