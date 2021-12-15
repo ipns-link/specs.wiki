@@ -73,7 +73,7 @@ TBD
 
 1. If `gateway.tld/{ipfs,ipns}/*` can't be resolved, return a 404 error.
 2. If `gateway.tld/{cache,stream}_path` is given, return a 404 error.
-3. If `kid.ipns.gateway.tld` or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
+3. If `kid.ipns.gateway.tld`, `key.ipns.gateway.tld`, or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
 4. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
 5. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty or the URL itself returns a 404, return a 504 error.
 6. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 403 error.
