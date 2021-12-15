@@ -63,7 +63,7 @@ This is a simple webserver which does the following:
 
 - It serves the internal files for the main website at `gateway.tld`.
 - It serves the Origins, that are made accessible by the ports exposed by the p2p-proxy connection, under the subdomain `kid.ipns.gateway.tld`.
-- It serves the response given by Public IPFS Gateways for when `gateway.tld/{ipfs,ipns}/*` is requested under `gateway.tld/{ipfs,ipns}/*`.
+- It serves the response given by Public IPFS Gateways for when `gateway.tld/{ipfs,ipns}/*` or `*.{ipfs,ipns}.gateway.tld` is requested.
 
 ## Step-by-step Sequence
 
