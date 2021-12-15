@@ -71,4 +71,4 @@ TBD
 4. If `kid.ipns.gateway.tld` can be resolved, but the file doesn't have a `<!--IPNS-Link--` comment block, do a 307 redirect to `gateway.tld/ipns/kid`.
 5. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
 6. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON.
-7. 
+7. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use, return a 404 error.
