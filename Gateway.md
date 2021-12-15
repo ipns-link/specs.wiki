@@ -19,11 +19,12 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - This address is resolved by the internal IPFS node.
 - The file we get from resolving this address is checked for a `<!--IPNS-Link--` comment block.
 - If the comment block **is** present, the file is saved as `/man-cache/kid.man` in the internal IPFS node. Simultaneously, the ciphertext is decrypted in the Manifest and the JSON is saved to `/json-cache/kid.json` in the **Fileserver** so that `/man-cache/kid.man` doesn't need to be decrypted every time.
-- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then the Gateway will do a 307 redirect to `gateway.tld/ipns/kid` (See further ahead for what happens next).
+- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then the Gateway will serve the address the same way as `gateway.tld/ipns/kid` under `key.ipns.gateway.tld` (See further ahead for what happens next).
 
 #### `cid.ipfs.gateway.tld`
 
-- This address will immediately be redirected to `gateway.tld/ipfs/cid` (See further ahead for what happens next).
+- This address is resolved by a random Public IPFS Gateway.
+- The only difference between `gateway.tld/ipfs/cid` and this URL format is that `cid.ipfs.gateway.tld` has subdomain isolation.
 
 #### `kid.ipns.gateway.tld/{cache,stream}_path`
 
@@ -72,9 +73,7 @@ TBD
 
 1. If `gateway.tld/{ipfs,ipns}/*` can't be resolved, return a 404 error.
 2. If `gateway.tld/{cache,stream}_path` is given, return a 404 error.
-3. If `kid.ipns.gateway.tld` can't be resolved, return a 404 error.
-4. If `cid.ipfs.gateway.tld` is given, do a 307 redirect to `gateway.tld/ipfs/cid`.
-5. If `kid.ipns.gateway.tld` can be resolved, but the file doesn't have a `<!--IPNS-Link--` comment block, do a 307 redirect to `gateway.tld/ipns/kid`.
-6. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
-7. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty or the URL itself returns a 404, return a 504 error.
-8. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 403 error.
+3. If `kid.ipns.gateway.tld` or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
+4. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
+5. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty or the URL itself returns a 404, return a 504 error.
+6. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 403 error.
