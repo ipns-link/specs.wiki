@@ -17,9 +17,11 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 #### `kid.ipns.gateway.tld`
 
 - This address is resolved by the internal IPFS node.
+- If the IPNS record we retrieve does **not** have an inline file, then we immediately treat it as `key.ipns.gateway.tld` instead and resolve it by a random Public IPFS Gateway`
+- If the IPNS record we retrieve **does** have an inline file, we continue to the next check.
 - The file we get from resolving this address is checked for a `<!--IPNS-Link--` comment block.
 - If the comment block **is** present, the file is saved as `/man-cache/kid.man` in the internal IPFS node. Simultaneously, the ciphertext is decrypted in the Manifest and the JSON is saved to `/json-cache/kid.json` in the **Fileserver** so that `/man-cache/kid.man` doesn't need to be decrypted every time.
-- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then `key.ipns.gateway.tld` is resolved using a random Public IPFS Gateway.
+- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then it's treated as `key.ipns.gateway.tld` and is resolved by a random Public IPFS Gateway.
 
 #### `cid.ipfs.gateway.tld`
 
