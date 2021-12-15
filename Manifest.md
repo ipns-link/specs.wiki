@@ -20,7 +20,7 @@ Within the `<!--IPNS-Link--` section is some ciphertext and a list of domains. T
 
 1. Trusting all Gateways. The JSON is encrypted with GPG and the password `ipns-link`, this password is public knowledge and so any Gateway can decrypt the ciphertext. **WARNING: Only use this for testing purposes!**
 2. Trusting only trusted Gateways. The JSON is encrypted with GPG and the advertised public keys of the trusted Gateways, only the trusted Gateways possess the private keys for these public keys, therefore, only the trusted Gateways can decrypt the ciphertext.
-3. Trusting a Private Gateway. The JSON is encrypted using an AES128 symmetric key derived from the PeerID of the Listener, since the Listener doesn't participate with the DHT it's PeerID isn't public knowledge, only a Private Gateway who is told the PeerID of the Listener can decrypt the ciphertext.
+3. Trusting a Private Gateway. The JSON is encrypted using an AES128 symmetric key derived from the PeerID of the Listener, since the Listener doesn't participate with the DHT it's PeerID isn't public knowledge, only a Private Gateway who is told the PeerID of the Listener can decrypt the ciphertext. **DEPRECATED: Using PeerIDs is a bad idea and a new concept needs to be used.**
 
 Above the `<!--IPNS-Link--` section, the Manifest includes redirects to trusted Gateways. Accessing the Manifest through a standard IPFS gateway will cause a redirect to an IPNS-Link Gateway who can handle the proxying, they are excluded from the Manifest in the case where a Private Gateway is used.
 
