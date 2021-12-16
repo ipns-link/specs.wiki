@@ -30,6 +30,8 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - If `<!--IPNS-Link--` **is** present, then it's a Manifest. Save it to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, decrypt the ciphertext in the Manifest and save the JSON to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
 - If `<!--IPNS-Link--` is **not** present, treat it as `key.ipns.gateway.tld`.
 
+Note: IPNS records for the same `kid` should be resolved only once every five minutes to prevent resolving the IPNS records over and over.
+
 #### `key.ipns.gateway.tld` and `cid.ipfs.gateway.tld`
 
 - If `key` or `cid` **is** cached in the internal IPFS node, then the internal IPFS node will resolve them.
