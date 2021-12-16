@@ -14,34 +14,40 @@ This is an internal go-ipfs or js-ipfs node which is run within every IPNS-Link 
 
 However, this internal IPFS node is **not** responsible for caching all `/ipfs/*` and `/ipns/*` addresses like a normal IPFS Gateway, the content IPNS-Link Gateways already caches plus the content of the regular IPFS network would dramatically increase the amount of disk space required by Gateway operators otherwise. Instead, the internal IPFS node will offload to Public IPFS Gateways such as https://ipfs.io, https://dweb.link, etc, as governed by the following rules:
 
+#### `dnslink.ipns.gateway.tld`
+
+- This address is resolved by the internal IPFS node.
+- When the DNSLink is resolved, follow up and resolve the `/{ipfs,ipns}/` address it points to).
+
 #### `kid.ipns.gateway.tld`
 
 - This address is resolved by the internal IPFS node.
-- If the IPNS record we retrieve does **not** have an inline file, then we immediately treat it as `key.ipns.gateway.tld` instead and resolve it by a random Public IPFS Gateway.
+- If the IPNS record we retrieve does **not** have an inline file, then we immediately treat it as `key.ipns.gateway.tld`.
 - If the IPNS record we retrieve **does** have an inline file, we then check for a `<!--IPNS-Link--` comment block.
-- If the comment block **is** present, the file is saved as `/man-cache/kid.man` in the internal IPFS node. Simultaneously, the ciphertext is decrypted in the Manifest and the JSON is saved to `/json-cache/kid.json` in the **Fileserver** so that `/man-cache/kid.man` doesn't need to be decrypted every time.
-- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then it's treated as `key.ipns.gateway.tld` and is resolved by a random Public IPFS Gateway.
+- If the comment block **is** present then it's a Manifest, it is then saved to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, the ciphertext in the Manifest is decrypted and the JSON is saved to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
+- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then it's treated as `key.ipns.gateway.tld`.
+- If the comment block **is** present, but `/man-cache/kid.man` already exists, then check how old 
 
-#### `cid.ipfs.gateway.tld`
+#### `key.ipns.gateway.tld` and `cid.ipfs.gateway.tld`
 
-- This address is resolved by a random Public IPFS Gateway.
-- The only difference between `gateway.tld/ipfs/cid` and this URL format is that `cid.ipfs.gateway.tld` has subdomain isolation.
+- If `key` or `cid` **is** cached in the internal IPFS node, then the internal IPFS node will resolve them.
+- If `key` or `cid` is **not** cached in the internal IPFS node, 303 redirect to a random Public IPFS Gateway.
+- The only way `key` and `cid` can be present in the internal IPFS node's cache is if they were added by the node itself from the `{cache,stream}_path` of all connected Origins (See next procedure).
 
-#### `kid.ipns.gateway.tld/{cache,stream}_path` [Internal use only]
+#### `kid.ipns.gateway.tld/{cache,stream}_path` [Demonstration/Internal only]
 
 - This address is resolved by the Webserver.
-- This URL is not available for the public, this is only here as an explanation of where the internal IPFS node is reading `cache` and `stream` files from.
-- The internal IPFS node will cache all files found under `{cache,stream}_path` and make them available under URLs of the form `*.{ipfs,ipns}.gateway.tld/*`.
+- This URL is not available for the public, this is only here as an explanation as to where the internal IPFS node reads `cache` and `stream` files from; `{cache,stream}_path` are directories at the Origin.
+- The internal IPFS node will cache all files found under `{cache,stream}_path` and make them available from `*.{ipfs,ipns}.gateway.tld/*`. If `*.{ipfs,ipns}.gateway.tld/*` isn't in the cache of the internal IPFS node, 303 redirect to a random Public IPFS Gateway instead.
 
 #### `gateway.tld/{ipfs,ipns}/*`
 
-- This address is resolved by a random Public IPFS Gateway.
-- Even if this address is for a valid Manifest, cache, or stream file, they will **always** be redirected to a random Public IPFS Gateway since they don't match their correct formats as defined above.
+- If this address is given, 303 redirect to their subdomain equivalents.
 
-#### `gateway.tld/*` (Except `gateway.tld/{ipfs,ipns}/*`)
+#### `gateway.tld/*` (With the exceptions `gateway.tld/{ipfs,ipns}/*`)
 
 - This address is resolved by the Webserver.
-- The Webserver will check in the Fileserver if the requested files or directories are allowed to be exposed. **`/json-cache/*` should never be exposed for anyone to see**.
+- The Webserver will check in the Fileserver if the requested files or directories are allowed to be exposed. For instance, **`/json-cache/*` should never be exposed for anyone to see**.
 
 ### Fileserver
 
@@ -67,8 +73,9 @@ TBD
 
 ## Failure Conditions
 
-1. If `gateway.tld/{ipfs,ipns}/*` can't be resolved, return a 404 error.
+1. If `gateway.tld/{ipfs,ipns}/*` is given, do a 303 redirect to their subdomain equivalents.
 2. If `kid.ipns.gateway.tld`, `key.ipns.gateway.tld`, or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
 3. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
-4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty or the URL itself returns a 404, return a 504 error.
-5. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 403 error.
+4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty, return a 504 error.
+5. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 500 error.
+6. If a non-HEAD or non-GET request is sent to `gateway.tld/*`, return a 405 error.
