@@ -44,7 +44,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 
 #### `gateway.tld/{ipfs,ipns}/*`
 
-- If this address is given, do a 303 redirect to their subdomain equivalents.
+- If this address is given, do a 307 redirect to their subdomain equivalents.
 
 #### `gateway.tld/*` (With the exceptions `gateway.tld/{ipfs,ipns}/*`)
 
@@ -75,7 +75,7 @@ TBD
 
 ## Failure Conditions
 
-1. If `gateway.tld/{ipfs,ipns}/*` is given, do a 303 redirect to their subdomain equivalents.
+1. If `gateway.tld/{ipfs,ipns}/*` is given, do a 307 redirect to their subdomain equivalents.
 2. If `dnslink.ipns.gateway.tld`, the DNSLink's `/{ipfs,ipns}/` address, `kid.ipns.gateway.tld`, `key.ipns.gateway.tld`, or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
 3. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
 4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty, return a 404 error.
