@@ -24,7 +24,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - This address is resolved by the internal IPFS node.
 - If the IPNS record we retrieve points to the same CID that `/man-cache/kid.man` is, read from `kid.json`.
 - If the IPNS record we retrieve points to a new CID, move onto the inline check.
-- If the IPNS record we retrieve does **not** have an inline file, then we immediately treat it as `key.ipns.gateway.tld`.
+- If the IPNS record we retrieve does **not** have an inline file, then immediately treat it as `key.ipns.gateway.tld`.
 - If the IPNS record we retrieve **does** have an inline file, move onto the `<!--IPNS-Link--` comment block check.
 - If `<!--IPNS-Link--` **is** present, then it's a Manifest. If it does **not** already exist, save it to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, decrypt the ciphertext in the Manifest and save the JSON to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
 - If `<!--IPNS-Link--` is **not** present, treat it as `key.ipns.gateway.tld`.
