@@ -69,10 +69,6 @@ This is a simple webserver which does the following:
 - It serves the Origins, that are made accessible by the ports exposed by the p2p-proxy connection, under the subdomain `kid.ipns.gateway.tld`.
 - It serves the responses given by Public IPFS Gateways for when `gateway.tld/{ipfs,ipns}/*` or `*.{ipfs,ipns}.gateway.tld` is requested and not present in the internal IPFS node's cache.
 
-## Step-by-step Sequence
-
-TBD
-
 ## Failure Conditions
 
 1. If `gateway.tld/{ipfs,ipns}/*` is given, do a 307 redirect to their subdomain equivalents.
