@@ -22,11 +22,13 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 #### `kid.ipns.gateway.tld`
 
 - This address is resolved by the internal IPFS node.
+- If the IPNS record we retrieve points to the same CID that `/man-cache/kid.man` is, read from `kid.json`.
+- If the IPNS record we retrieve points to a new CID, move onto the inline check.
 - If the IPNS record we retrieve does **not** have an inline file, then we immediately treat it as `key.ipns.gateway.tld`.
-- If the IPNS record we retrieve **does** have an inline file, we then check for a `<!--IPNS-Link--` comment block.
-- If the comment block **is** present then it's a Manifest, it is then saved to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, the ciphertext in the Manifest is decrypted and the JSON is saved to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
-- If the comment block is **not** present, and there's no `kid.{man,json}` file of the same key name, then it's treated as `key.ipns.gateway.tld`.
-- If the comment block **is** present, but `/man-cache/kid.man` already exists, compare the cached Manifest with the new one. If they're the same, do nothing. If they're not, overwrite `kid.man` with the new Manifest and rewrite `kid.json` with the JSON within the new ciphertext.
+- If the IPNS record we retrieve **does** have an inline file, move onto the `<!--IPNS-Link--` comment block check.
+- If `<!--IPNS-Link--` **is** present, then it's a Manifest. If it does **not** already exist, save it to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, decrypt the ciphertext in the Manifest and save the JSON to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
+- If `<!--IPNS-Link--` is **not** present, treat it as `key.ipns.gateway.tld`.
+- If `<!--IPNS-Link--` **is** present, but `/man-cache/kid.man` **does** already exists, overwrite `kid.man` with the new Manifest and rewrite `kid.json` with the JSON within the new ciphertext.
 
 #### `key.ipns.gateway.tld` and `cid.ipfs.gateway.tld`
 
@@ -78,5 +80,5 @@ TBD
 3. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
 4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty, return a 404 error.
 5. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 500 error.
-6. If a non-HEAD or non-GET request is sent to `gateway.tld/*`, return a 405 error.
-7. If `http://1.2.3.4/` is given, do a 307 redirect to `https://gateway.tld`
+6. For requests to  `gateway.tld` that are not GET or HEAD, return a 405 error.
+7. If `http://1.2.3.4/` is given, do a 307 redirect to `https://gateway.tld`.
