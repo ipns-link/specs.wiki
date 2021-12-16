@@ -79,3 +79,4 @@ TBD
 4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty, return a 404 error.
 5. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 500 error.
 6. If a non-HEAD or non-GET request is sent to `gateway.tld/*`, return a 405 error.
+7. If `http://1.2.3.4/` is given, do a 307 redirect to `https://gateway.tld`
