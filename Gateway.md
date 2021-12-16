@@ -32,7 +32,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 
 - If `key` or `cid` **is** cached in the internal IPFS node, then the internal IPFS node will resolve them.
 - If `key` or `cid` is **not** cached in the internal IPFS node, do a 303 redirect to a random Public IPFS Gateway.
-- The only way `key` and `cid` can be present in the internal IPFS node's cache is if they were added by the node itself from the `{cache,stream}_path` of all connected Origins (See next procedure).
+- The only way `key` and `cid` can be present in the internal IPFS node's cache is if they were added by the node itself from the `{cache,stream}_path` of all connected Origins.
 
 #### `kid.ipns.gateway.tld/{cache,stream}_path` [Demonstration/Internal only]
 
