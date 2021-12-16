@@ -21,7 +21,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 
 #### `kid.ipns.gateway.tld`
 
-- This address is resolved by the internal IPFS node.
+- This address is resolved by the internal IPFS node. However, it only resolves if `kid.json` is more than 24 hours old, or, if the current multiaddresses in `kid.json` don't resolve.
 - If the IPNS record we retrieve points to the same CID that `/man-cache/kid.man` has, read from `/json-cache/kid.json`.
 - If the IPNS record we retrieve points to a new CID, but `kid.man` already exists, overwrite `kid.man` with the new Manifest file and rewrite `kid.json` with the JSON within the new ciphertext.
 - If the IPNS record we retrieve points to a new CID, and no `kid.man` file exists for it, move onto the inline check.
@@ -29,8 +29,6 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - If the IPNS record we retrieve **does** have an inline file, fetch the inline file and move onto the `<!--IPNS-Link--` comment block check.
 - If `<!--IPNS-Link--` **is** present, then it's a Manifest. Save it to `/man-cache/kid.man` in the internal IPFS node. Simultaneously, decrypt the ciphertext in the Manifest and save the JSON to `/json-cache/kid.json` in the **Fileserver**, that way `/man-cache/kid.man` doesn't need to be decrypted every time the JSON is needed.
 - If `<!--IPNS-Link--` is **not** present, treat it as `key.ipns.gateway.tld`.
-
-Note: IPNS records for the same `kid` should be resolved only once every five minutes to prevent resolving the IPNS records over and over.
 
 #### `key.ipns.gateway.tld` and `cid.ipfs.gateway.tld`
 
@@ -55,11 +53,11 @@ Note: IPNS records for the same `kid` should be resolved only once every five mi
 
 ### Fileserver
 
-This is a simple fileserver which stores the following:
+This is a simple flat-file datastore which stores files and their timestamps, the Fileserver serves the following:
 
 - The internal files of the Gateway served by the Webserver, such as `index.html`, etc.
 - The public key of the Gateway available at `gateway.tld/publickey`, which is used for trusting Gateways.
-- `kid.json` files stored under directory `/json-cache/`.
+- `kid.json` files stored under the directory `/json-cache/`, the timestamps of these files are used for the expiry date check.
 
 Note that the Fileserver could be a part of the Webserver and is not necessarily a separate application.
 
