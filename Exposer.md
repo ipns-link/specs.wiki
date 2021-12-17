@@ -1,4 +1,4 @@
-**Exposer** is the term given to IPNS-Link software that contains a **Listener** and a **Publisher**, they are responsible for exposing Origins, advertising Origins by their **KID** (Key Identifier), and for communicating with Gateways.
+**Exposer** is the term given to IPNS-Link software that contains a **Listener** and a **Publisher**, they are responsible for exposing Origins, advertising Origins by their **KID** (Key Identifier), and for communicating necessary information to Gateways.
 
 ## Components
 
@@ -95,7 +95,64 @@ Addresses.API "/unix/${IPFS_PATH}/api-socket"
 Addresses.Gateway "/unix/${IPFS_PATH}/gateway-socket"
 ```
 
-### Service Exposer
-
-
 ## Commands
+
+(See https://github.com/ipns-link/ipns-link/blob/main/MANUAL.md for reference)
+
+`ipns-link version` - Outputs the version number of the current install.
+
+`ipns-link init` - Initializes or resets the ipns-link repository at `$HOME/.ipns-link`. The command will prompt you for your preferred text-editor for when `ipns-link config` is used.
+
+`ipns-link daemon [-n]` - Launches the exposer engine in the background. If `-n` is passed, regenerate the PeerID of the Listener thus invalidating all prior caches within all Gateways.
+
+`ipns-link log` - Real-time monitoring of daemon's activity. The log is stored at `$HOME/.ipns-link/log`.
+
+`ipns-link quit` - Shutdown the daemon.
+
+`ipns-link list` - List all existing keys that are currently stored.
+
+`ipns-link gen <keyName>` - Generates a libp2p-keypair with the label `<keyName>` and the default config.
+
+`ipns-link del <keyName>` - Deletes the libp2p-keypair labelled `<keyName>`.
+
+`ipns-link rename <old_keyName> <new_keyName>` - Changes the label of libp2p-keypairs from `<old_keyName>` to `<new_keyName>`.
+
+`ipns-link export <keyName> [<output/path>]` - Exports the libp2p-keypair labelled `<keyName>` as a file at `<output/path>`. If `<output/path>` is undefined, output the libp2p-keypair at `./<keyName>.key`.
+
+`ipns-link import <keyName> <input/path>` - Imports the libp2p-keypair from a file at `<input/path>` under the label `<keyName>`.
+
+`ipns-link config <keyName>` - Edits the configuration associated with `<keyName>`. If `<keyName>` is undefined, edit the global configuration.
+
+`ipns-link expose <keyName> [<socket>|<URL>]` - Exposes the Origin at the given `<socket>`, or `<URL>`, at `<keyName>`. `<socket>` denotes an IPv4 TCP socket of the form `<IP>:<port>`. If `<socket>` and `<URL>` are undefined, use the value of `.local.destination` as defined in the config of `<keyName>`. If `.local.destination` is undefined, use `127.0.0.1:80`. If the URL provided is `https://<some.domain>.<tld>`, setup a proxy to handle SSL.
+
+`ipns-link hide <keyName>` - Unexposes the Origin behind `<keyname>`, use `ipns-link expose` to unhide the Origin again.
+
+`ipns-link cache <path/to/file/or/dir>` - Adds the given files or directories to the Listener's cache for access over IPFS.
+
+### Config Options
+
+(See https://github.com/ipns-link/ipns-link/blob/main/MANUAL.md for reference)
+
+#### Global Config
+
+```
+version: "Repo version" [Do not edit manually]
+editor: "Command or absolute path of text editor"
+Listener: "PeerID of Listener node"
+Listener.port: "The TCP port the Listener listens on" [If "null" or blank, use a random TCP port]
+Publisher: "PeerId of Publisher node"
+Publisher.port: "The TCP port the Publisher listens on" [If "null" or blank, use a random TCP port]
+```
+
+#### Key-specific Config
+
+```
+local: "Config options not included in the Manifest"
+local.endpoint: "The URL or Unix Socket of the Origin to expose"
+on_fail: "The URL, /ipfs/, or /ipns/ address to redirect users to when the Origin is unreachable" [If "null" don't redirect to anything, if blank redirect to default "Coming soon" page]
+host: "The value of the 'Host:' header the Gateway sets when proxying for the Origin"
+cache: "The /ipfs/, /ipns/, or static directories that Gateways will cache (See sub-options below)"
+cache.CID: "The /ipfs/ or /ipns/ addresses the Gateway will cache"
+cache.path: "The path of a directory local to the Listener the Gateway will cache"
+stream: "Not yet implemented"
+```
