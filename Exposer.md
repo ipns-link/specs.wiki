@@ -149,9 +149,9 @@ Publisher.port: "The TCP port the Publisher listens on" [If "null" or blank, use
 ```
 local: "Config options not included in the Manifest"
 local.endpoint: "The URL or Unix Socket of the Origin to expose"
-on_fail: "The URL, /ipfs/, or /ipns/ address to redirect users to when the Origin is unreachable" [If "null" don't redirect to anything, if blank redirect to default "Coming soon" page]
+on_fail: "The URL, /ipfs/, or /ipns/ address to redirect users to when the Origin is unreachable" [If "null", don't redirect to anything. If blank, redirect to default "Coming soon" page]
 host: "The value of the 'Host:' header the Gateway sets when proxying for the Origin"
-cache: "The /ipfs/, /ipns/, or static directories that Gateways will cache (See sub-options below)"
+cache: "The /ipfs/, /ipns/, or static directories the Gateway will cache (See sub-options below)"
 cache.CID: "The /ipfs/ or /ipns/ addresses the Gateway will cache"
 cache.path: "The path of a directory local to the Listener the Gateway will cache"
 stream: "Not yet implemented"
