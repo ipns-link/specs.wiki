@@ -146,6 +146,8 @@ Publisher.port: "The TCP port the Publisher listens on" [If "null" or blank, use
 
 #### Key-specific Config
 
+(See https://github.com/ipns-link/specs/wiki/Manifest for the Manifest's resulting config)
+
 ```
 local: "Config options not included in the Manifest"
 local.endpoint: "The URL or Unix Socket of the Origin to expose"
