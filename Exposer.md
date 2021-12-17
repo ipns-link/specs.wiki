@@ -59,8 +59,6 @@ The Publisher is an IPFS node which periodically publishes Manifests for all Ori
 (See https://github.com/ipns-link/ipns-link/blob/main/ipns-link for reference)
 
 ```
-
-
 -- Profile --
 ipfs init -e --profile server
 
