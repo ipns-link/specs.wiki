@@ -107,7 +107,7 @@ Addresses.Gateway "/unix/${IPFS_PATH}/gateway-socket"
 
 `ipns-link quit` - Shutdown the daemon.
 
-`ipns-link list` - List all existing keys that are currently stored.
+`ipns-link list` - List all existing keys that are currently stored in the Publisher (does not include any `stream_kid` stored in the Listener).
 
 `ipns-link gen <keyName>` - Generates a libp2p-keypair with the label `<keyName>` and the default config.
 
