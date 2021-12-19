@@ -155,6 +155,6 @@ cache: "The /ipfs/, /ipns/, or static directories the Gateway will cache (See su
 cache.CID: "The /ipfs/ or /ipns/ addresses that the Gateways will resolve and cache on Manifest updates"
 cache.path: "The path of a directory local to the Listener the Gateway will cache"
 stream: "The /ipns/ or static directories that the Gateways will resolve continuously and cache (See sub-options below)"
-stream.key: "The /ipns/ address the Gateway will cache"
+stream.KEY: "The /ipns/ address the Gateway will cache"
 stream.path: "The path of a directory local to the Listener the Gateway will cache"
 ```
