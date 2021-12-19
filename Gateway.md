@@ -40,7 +40,7 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 
 - This address is resolved by the internal IPFS node.
 - `stream_path` and `cache_path` are directories at the Origin, however, they can never be accessed directly.
-- For all files and directories under these paths, the Listener will cache everything under these paths within itself, the Gateway will redirect all requests for files and directories to `/{ipfs,ipns}/` addresses found in `kid.json`. These version are at first stored in the Listener, but, the internal IPFS node will cache these files and directories once they're resolved until they are no longer required.
+- For all files and directories under these paths, the Listener has already cached everything under these paths within itself, the Gateway will redirect all requests for files and directories to `/{ipfs,ipns}/` addresses listed in `kid.json`. `cache` and `stream` are stored in the Listener at first, but, the internal IPFS node will cache these files and directories once they're resolved until they are no longer listed.
 - However, `cache` and `stream` addresses are not treated equally by the internal IPFS node.
 - When `cache_path` is requested, the CID is resolved and cached once, this CID is kept until it is no longer present in any `kid.json` files, it is then unpinned to allow the garbage collection system to remove it.
 - When `stream_path` is requested, `stream_key` is resolved continuously to watch for changes, new CIDs added under the key are resolved and cached until those CIDs are no longer under any key in any `kid.json` files, all related CIDs are then unpinned to allow the garbage collection system to remove them.
