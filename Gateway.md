@@ -36,11 +36,13 @@ However, this internal IPFS node is **not** responsible for caching all `/ipfs/*
 - If `key` or `cid` is **not** cached in the internal IPFS node, do a 303 redirect to a random Public IPFS Gateway.
 - The only way `key` and `cid` can be present in the internal IPFS node's cache is if they were added by the node itself from the `{cache,stream}_path` of all connected Origins.
 
-#### `kid.ipns.gateway.tld/{cache,stream}_path` [Demonstration/Internal only]
+#### `kid.ipns.gateway.tld/{cache,stream}_path`
 
-- This address is resolved by the Webserver.
-- This URL is not available for the public, this is only here as an explanation as to where the internal IPFS node reads `cache` and `stream` files from; `{cache,stream}_path` are directories at the Origin.
-- The internal IPFS node will cache all files found under `{cache,stream}_path` and make them available from `*.{ipfs,ipns}.gateway.tld/*`. If `*.{ipfs,ipns}.gateway.tld/*` isn't in the cache of the internal IPFS node, 303 redirect to a random Public IPFS Gateway instead.
+- This address is resolved by the internal IPFS node.
+- `stream_path` and `cache_path` are directories at the Origin, the Gateway will redirect all requests from these URLs to `/{ipfs,ipns}/*` equivalents for the internal IPFS node to resolve, the Origin will not serve these requests directly.
+- For `stream_path`, the Gateway will read from `kid.json` and look for `/ipns/stream_key` addresses in the JSON, the internal IPFS node will resolve all `stream_key` addresses and will then cache the content if it isn't already, when the user does `kid.ipns.gateway.tld/stream_path` the user will actually be served the content at `/ipns/stream_key` instead of the content at the Origin.
+- For `cache_path`, the Gateway will read from `kid.json` and look for `/ipfs/cache_cid` addresses in the JSON, the internal IPFS node will resolve all `cache_cid` addresses and will then cache the content if it isn't already, when the user does `kid.ipns.gateway.tld/cache_path` the user will actually be served the content at `/ipfs/cache_cid` instead of the content at the Origin.
+- Because of how IPFS works, requests for `/{stream_key,cache_cid}/*` will be sent to all known peers of the internal IPFS node, this includes Listeners as well as peers in the wider network. However, since Listeners are peered with the Gateway, they should always be the first to respond and serve the content, if they don't then the request will either be served by a random IPFS node or timeout.
 
 #### `gateway.tld/{ipfs,ipns}/*`
 
@@ -67,12 +69,12 @@ This is a simple webserver which does the following:
 
 - It serves the internal files for the main website at `gateway.tld`.
 - It serves the Origins, that are made accessible by the ports exposed by the p2p-proxy connection, under the subdomain `kid.ipns.gateway.tld`.
-- It serves the responses given by Public IPFS Gateways for when `gateway.tld/{ipfs,ipns}/*` or `*.{ipfs,ipns}.gateway.tld` is requested and not present in the internal IPFS node's cache.
+- It serves the responses given by the internal IPFS node and Public IPFS Gateways for when `gateway.tld/{ipfs,ipns}/*` or `*.{ipfs,ipns}.gateway.tld` is requested.
 
 ## Failure Conditions
 
 1. If `gateway.tld/{ipfs,ipns}/*` is given, do a 307 redirect to their subdomain equivalents.
-2. If `dnslink.ipns.gateway.tld`, the DNSLink's `/{ipfs,ipns}/` address, `kid.ipns.gateway.tld`, `key.ipns.gateway.tld`, or `cid.ipfs.gateway.tld` can't be resolved, return a 404 error.
+2. If `dnslink.ipns.gateway.tld`, the DNSLink's `/{ipfs,ipns}/` address, `kid.ipns.gateway.tld`, `key.ipns.gateway.tld`, `cid.ipfs.gateway.tld`, or `kid.ipns.gateway.tld/{cache,stream}_path` can't be resolved, return a 404 error.
 3. If `kid.ipns.gateway.tld` can be resolved, but the ciphertext can't be decrypted, do a 307 redirect randomly to one of the trusted Gateways listed below the ciphertext. If no trusted gateways are listed, return a 403 error.
 4. If `kid.ipns.gateway.tld` can be resolved and the ciphertext can be decrypted, but the multiaddresses for the Listener don't lead anywhere, do a 307 redirect to the URL specified by `on_fail` in the JSON. If `on_fail` is empty, return a 404 error.
 5. If `kid.ipns.gateway.tld` can be resolved, the ciphertext can be decrypted, the Listener can be contacted, but, the connection has no p2p-proxy ports exposed for the Gateway to use (or the ports don't function), return a 500 error.
