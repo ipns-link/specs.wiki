@@ -154,5 +154,7 @@ host: "The value of the 'Host:' header the Gateway sets when proxying for the Or
 cache: "The /ipfs/, /ipns/, or static directories the Gateway will cache (See sub-options below)"
 cache.CID: "The /ipfs/ or /ipns/ addresses the Gateway will cache"
 cache.path: "The path of a directory local to the Listener the Gateway will cache"
-stream: "Not yet implemented"
+stream: "The /ipns/ or static directories the Gateway will cache (See sub-options below)"
+stream.key: "The /ipns/ address the Gateway will cache"
+stream.path: "The path of a directory local to the Listener the Gateway will cache"
 ```
