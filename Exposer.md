@@ -152,9 +152,9 @@ local.endpoint: "The URL or Unix Socket of the Origin to expose"
 on_fail: "The URL, /ipfs/, or /ipns/ address to redirect users to when the Origin is unreachable" [If "null" or blank, don't redirect to anything]
 host: "The value of the 'Host:' header the Gateway sets when proxying for the Origin"
 cache: "The /ipfs/, /ipns/, or static directories the Gateway will cache (See sub-options below)"
-cache.CID: "The /ipfs/ or /ipns/ addresses the Gateway will cache"
+cache.CID: "The /ipfs/ or /ipns/ addresses that the Gateways will resolve and cache on Manifest updates"
 cache.path: "The path of a directory local to the Listener the Gateway will cache"
-stream: "The /ipns/ or static directories the Gateway will cache (See sub-options below)"
+stream: "The /ipns/ or static directories that the Gateways will resolve continuously and cache (See sub-options below)"
 stream.key: "The /ipns/ address the Gateway will cache"
 stream.path: "The path of a directory local to the Listener the Gateway will cache"
 ```
