@@ -25,6 +25,9 @@ Within the `<!--IPNS-Link--` section is some ciphertext and a list of domains. T
 Above the `<!--IPNS-Link--` section, the Manifest includes redirects to trusted Gateways. Accessing the Manifest through a standard IPFS gateway will cause a redirect to an IPNS-Link Gateway who can handle the proxying, they are excluded from the Manifest in the case where a Private Gateway is used.
 
 ## Manifest JSON Config
+
+(See https://github.com/ipns-link/specs/wiki/Exposer for the config the JSON is created from)
+
 The JSON contains config options which the Gateways will use for that specific Origin, here are all the available config options:
 
 ```
