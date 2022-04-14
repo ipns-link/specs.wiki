@@ -1,13 +1,13 @@
-**Manifests** are HTML files, they are responsible for telling the Gateway about the multiaddresses of the Listener in order for them to establish a connection with the Manifest's owner (an Origin). Here is the template that Manifest's follow:
+**Manifests** are HTML files, they contain the multiaddresses of the Listener in order for IPNS-Link Gateways to be able to establish a connection with the Origins behind the Exposer. Here is the template that Manifest's follow:
 
 ## Template
 ```
-<meta http-equiv="refresh" content="0; url=https://official-gateway.tld/ipns/Key">
+<meta http-equiv="refresh" content="0; url=https://official-gateway.tld/ipns/OriginID">
 
 <title>Redirecting...</title>
 
 If you are not redirected automatically, follow this 
-<a href='https://official-gateway.tld/ipns/Key'>link</a>
+<a href='https://official-gateway.tld/ipns/OriginID'>link</a>
 
 <!--IPNS-Link--
 ciphertext in multibase (base64, inline)
@@ -54,9 +54,9 @@ The JSON contains config options which the Gateways will use for that specific O
 
 `cache` - The Gateway serves GET requests for all paths prefixed with `<cache.path>` from the immutable (static) directory at `/ipfs/<cache.CID>`. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading from the Origin.
 
-`on_fail` - On failure to connect with the Listener, the Gateway is to 307 redirect the browser to `<on_fail>`. The redirect destination might be a URL, an IPFS path `/ipfs/*` or an IPNS-key `/ipns/*`. If null or empty, the Gateway shall instead issue a 504 error code.
+`on_fail` - On failure to connect with the Listener, the Gateway is to 307 redirect the browser to `<on_fail>`. The redirect destination might be a URL, an IPFS path `/ipfs/*` or an IPNS path `/ipns/*`. If null or empty, the Gateway shall instead issue a 504 error code.
 
-`stream` - The Gateway serves GET requests for all paths prefixed with `<stream.path>` from the mutable (dynamic) directory at `/ipns/<stream.keyID>`. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading Origin.
+`stream` - The Gateway serves GET requests for all paths prefixed with `<stream.path>` from the mutable (dynamic) directory at `/ipns/<stream.ID>`. All these requests are served from IPFS and not from the Origin, thus reducing latency and offloading Origin.
 
 `host` - The Gateway will use `<host>` as the Host header while connecting to the Origin.
 
