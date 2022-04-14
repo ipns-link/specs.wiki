@@ -1,4 +1,4 @@
-**Exposer** is the term given to IPNS-Link software that contains a **Listener** and a **Publisher**, they are responsible for exposing Origins, advertising Origins by their **KID** (Key Identifier), and for communicating necessary information to Gateways.
+**Exposer** is the term given to IPNS-Link software that contains a **Listener** and a **Publisher**, they are responsible for exposing Origins, advertising Origins by their OriginID, and for communicating necessary information to IPNS-Link Gateways.
 
 ## Components
 
@@ -52,7 +52,7 @@ Addresses.Gateway "/unix/${IPFS_PATH}/gateway-socket"
 
 ### Publisher
 
-The Publisher is an IPFS node which periodically publishes Manifests for all Origins, the Publisher does participate in the DHT, but, it only does so while publishing and sleeps after the task is done, Manifests are published inline using IPNS-PubSub under it's Origin's KID.
+The Publisher is an IPFS node which periodically publishes Manifests for all Origins, the Publisher does participate in the DHT, but, it only does so while publishing and sleeps after the task is done, Manifests are inlined into IPNS records and published with IPNS-PubSub under the Origin's keypair.
 
 #### Publisher node config
 
@@ -107,7 +107,7 @@ Addresses.Gateway "/unix/${IPFS_PATH}/gateway-socket"
 
 `ipns-link quit` - Shutdown the daemon.
 
-`ipns-link list` - List all existing keys that are currently stored in the Publisher (does not include any `stream_kid` stored in the Listener).
+`ipns-link list` - List all existing keys that are currently stored in the Publisher (does not include any `stream_oid` stored in the Listener).
 
 `ipns-link gen <keyName>` - Generates a libp2p-keypair with the label `<keyName>` and the default config.
 
@@ -150,7 +150,7 @@ Publisher.port: "The TCP port the Publisher listens on" [If "null" or blank, use
 local: "Config options not included in the Manifest"
 local.endpoint: "The URL or Unix Socket of the Origin to expose"
 on_fail: "The URL, /ipfs/, or /ipns/ address to redirect users to when the Origin is unreachable" [If "null" or blank, don't redirect to anything]
-host: "The value of the 'Host:' header the Gateway sets when proxying for the Origin"
+host: "The value of the 'Host:' header the Gateway sets when proxying the Origin"
 cache: "The /ipfs/, /ipns/, or static directories the Gateway will cache (See sub-options below)"
 cache.CID: "The /ipfs/ or /ipns/ addresses that the Gateways will resolve and cache on Manifest updates"
 cache.path: "The path of a directory local to the Listener the Gateway will cache"
